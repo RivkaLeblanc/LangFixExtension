@@ -19,7 +19,7 @@ let englishWords = new Set(EXTRA_ENGLISH);
 async function loadList(file, target) {
     const res = await fetch(chrome.runtime.getURL(file));
     const text = await res.text();
-    for (const w of text.split('\n')) if (w) target.add(w);
+    for (const w of text.split(/\r?\n/)) if (w) target.add(w);
 }
 
 // נטען פעם אחת בכל הפעלה של ה-service worker
